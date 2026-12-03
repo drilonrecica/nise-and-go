@@ -122,7 +122,7 @@ func TestCookiePolicyNameSurvivesGoSerialization(t *testing.T) {
 		if err != nil {
 			t.Fatalf("NewCookiePolicy: %v", err)
 		}
-		cookie := &http.Cookie{
+		cookie := &http.Cookie{ //nolint:gosec // Secure is false on one pass on purpose: it is one of the two policies under test
 			Name:     policy.Name(),
 			Value:    "ns1_" + strings.Repeat("A", 43),
 			Path:     "/",

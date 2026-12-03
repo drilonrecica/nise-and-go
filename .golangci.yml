@@ -15,7 +15,7 @@
 # `copyloopvar` is deliberately not enabled: it flags `for _, v := range x { use(&v) }`-
 # style loop-variable capture bugs, a defect class Go 1.22 eliminated by
 # giving every loop iteration its own variable. This module's `go.mod`
-# directive is `go 1.26.0`, well past that change, so the bug copyloopvar
+# directive is `go 1.27.0`, well past that change, so the bug copyloopvar
 # exists to catch cannot occur here.
 version: "2"
 

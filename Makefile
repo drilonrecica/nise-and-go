@@ -44,21 +44,21 @@ SHELL := /bin/sh
 GO_PACKAGES := ./cmd/... ./internal/... ./runtime/... ./test/...
 GO_FMT_DIRS := cmd internal runtime test
 
-GOLANGCI_LINT_VERSION := 2.11.3
+GOLANGCI_LINT_VERSION := 2.15.0
 
 # Security-scanning tools. Pinned by documented version for the same reason
 # golangci-lint is (ADR 0008): a scanner whose findings differ between two
 # machines produces an argument about whether the code is wrong. None of them
 # is a go.mod tool directive, because each drags in a dependency tree this
 # module has no other use for.
-GOVULNCHECK_VERSION := v1.7.0
-OSV_SCANNER_VERSION := v2.5.1
+GOVULNCHECK_VERSION := v1.10.0
+OSV_SCANNER_VERSION := v2.7.1
 GITLEAKS_VERSION := v8.30.1
 
 # GoReleaser builds the six release binaries. Pinned for the same reason as
 # every other tool here: a release built by a different version is a release
 # whose artifacts nobody can reproduce.
-GORELEASER_VERSION := v2.17.1
+GORELEASER_VERSION := v2.20.3
 
 # A literal '#' inside a recipe line starts a Makefile comment even inside
 # shell quotes, unless escaped. HASH lets docs-check build shell patterns

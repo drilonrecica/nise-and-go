@@ -88,7 +88,9 @@ func TestNewGroup_ModeWeb_OnlyIncludesWeb(t *testing.T) {
 	}
 
 	_ = web.Shutdown(context.Background())
-	<-done
+	if err := <-done; err != nil {
+		t.Errorf("Group.Run() = %v, want nil after shutdown", err)
+	}
 }
 
 func TestNewGroup_ModeWorker_OnlyIncludesWorker(t *testing.T) {
@@ -112,7 +114,9 @@ func TestNewGroup_ModeWorker_OnlyIncludesWorker(t *testing.T) {
 	}
 
 	_ = worker.Shutdown(context.Background())
-	<-done
+	if err := <-done; err != nil {
+		t.Errorf("Group.Run() = %v, want nil after shutdown", err)
+	}
 }
 
 func TestNewGroup_ModeAll_StartsBoth(t *testing.T) {
@@ -135,7 +139,9 @@ func TestNewGroup_ModeAll_StartsBoth(t *testing.T) {
 	if err := g.Shutdown(context.Background()); err != nil {
 		t.Errorf("Group.Shutdown() = %v, want nil", err)
 	}
-	<-done
+	if err := <-done; err != nil {
+		t.Errorf("Group.Run() = %v, want nil after shutdown", err)
+	}
 
 	if !web.wasShutdown() || !worker.wasShutdown() {
 		t.Errorf("Group.Shutdown must stop both: web=%v worker=%v", web.wasShutdown(), worker.wasShutdown())
