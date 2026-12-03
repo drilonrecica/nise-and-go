@@ -116,8 +116,12 @@ func TestExecRunnerBoundsCapturedOutput(t *testing.T) {
 	t.Parallel()
 	requireUnixTool(t, "yes")
 
+	// The budget has to cover process startup before yes writes anything,
+	// and for the reason spawnTimeout gives, Git for Windows' yes can take
+	// longer than 150ms just to start under -race. Three seconds of output
+	// is still unbounded input as far as the buffer is concerned.
 	r := NewRunner()
-	out, err := r.Run(context.Background(), 150*time.Millisecond, "yes")
+	out, err := r.Run(context.Background(), 3*time.Second, "yes")
 	if err == nil {
 		t.Fatal("Run returned nil error for a command killed by timeout")
 	}
