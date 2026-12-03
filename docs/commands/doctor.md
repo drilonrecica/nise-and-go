@@ -35,7 +35,7 @@ one-line summary (`N ok, N warn, N fail, N skipped`).
 shaped like:
 
 ```json
-{"name": "go", "status": "ok", "found": "go 1.26.5", "required": "go 1.26.0 or newer"}
+{"name": "go", "status": "ok", "found": "go 1.27.4", "required": "go 1.27.0 or newer"}
 ```
 
 `status` is one of `ok`, `warn`, `fail`, `skipped`. `found` and `required`
@@ -61,7 +61,7 @@ never used here: a missing or too-old Go toolchain is always `fail`.
 Runs `node --version` and requires at least the minimum verified in
 [Toolchain](../toolchain.md#frontend-node-and-pnpm).
 
-- **Remedy:** install Node.js 22 LTS from https://nodejs.org/, or via nvm.
+- **Remedy:** install Node.js 26 LTS from https://nodejs.org/, or via nvm.
 
 ### `pnpm`
 

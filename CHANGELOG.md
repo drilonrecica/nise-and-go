@@ -154,6 +154,20 @@ The format is based on Keep a Changelog. Tags use semantic-versioning format fro
   rather than the headers it carries, and identity resolved once into one
   context value.
 
+### Changed
+
+- Move to Go 1.27 (`go 1.27.0` directive, Go 1.27.4 in CI and the generated
+  Dockerfile) and update every Go dependency and tool. This clears the open
+  advisories against kin-openapi, gRPC, chi, and OpenTelemetry.
+- Generated applications now target Node 26 LTS and pnpm 12, and their
+  frontend moves to SvelteKit 3, Vite 8.4, Vitest 5, TypeScript 6, and
+  Paraglide 3. `svelte.config.js` is gone: its options now live in the
+  `sveltekit()` call in `vite.config.ts`, and `$lib` imports become `#lib`
+  subpath imports. The generated Dockerfile installs Corepack, which Node no
+  longer bundles, and builds on Debian 13 images.
+- Generated projects pin oapi-codegen v2.9.0, and the strict-server templates
+  their config vendors are rebased onto v2.9.0's defaults.
+
 ### Fixed
 
 - Generated applications answered a request whose HTTP method is outside chi's

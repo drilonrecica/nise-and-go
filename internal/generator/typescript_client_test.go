@@ -50,7 +50,7 @@ func TestGeneratedProjectDefinesTypedFrontendClient(t *testing.T) {
 			`"api:check": "openapi-typescript ../api/openapi.yaml -o src/lib/api/schema.d.ts --check"`,
 			`"test:unit": "pnpm run messages:compile && svelte-kit sync && vitest run --project unit"`,
 			`"openapi-typescript": "7.13.0"`,
-			`"vitest": "4.1.11"`,
+			`"vitest": "5.1.2"`,
 		},
 		"Makefile": {
 			"api-types-generate:",

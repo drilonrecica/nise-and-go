@@ -4,13 +4,13 @@
 
 	import { goto } from '$app/navigation';
 
-	import Button from '$lib/components/ui/Button.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import { toaster } from '$lib/components/ui/toast.svelte';
-	import { delete{{.Type}}, get{{.Type}}, type {{.Type}} } from '$lib/features/{{.Singular}}/api';
-	import { session } from '$lib/session.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import { toaster } from '#lib/components/ui/toast.svelte.ts';
+	import { delete{{.Type}}, get{{.Type}}, type {{.Type}} } from '#lib/features/{{.Singular}}/api.ts';
+	import { session } from '#lib/session.svelte.ts';
 
 	const id = $derived(page.params.id ?? '');
 

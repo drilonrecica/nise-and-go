@@ -12,9 +12,9 @@
 // would refuse is a courtesy; the server refuses it either way, and a guard
 // in the browser is one an attacker skips by not running it.
 
-import { APIError, api, createAPIClient, type APIClient } from '$lib/api/client';
-import { problemCodes } from '$lib/api/problem';
-import type { components } from '$lib/api/schema';
+import { APIError, api, createAPIClient, type APIClient } from '#lib/api/client.ts';
+import { problemCodes } from '#lib/api/problem.ts';
+import type { components } from '#lib/api/schema.js';
 
 /** The signed-in account, as the API describes it. */
 export type Account = components['schemas']['Account'];

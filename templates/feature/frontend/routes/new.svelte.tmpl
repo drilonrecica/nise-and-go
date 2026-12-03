@@ -2,10 +2,10 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 
-	import { toaster } from '$lib/components/ui/toast.svelte';
-	import { create{{.Type}} } from '$lib/features/{{.Singular}}/api';
+	import { toaster } from '#lib/components/ui/toast.svelte.ts';
+	import { create{{.Type}} } from '#lib/features/{{.Singular}}/api.ts';
 
-	import {{.Component}}Form from '$lib/features/{{.Singular}}/{{.Component}}Form.svelte';
+	import {{.Component}}Form from '#lib/features/{{.Singular}}/{{.Component}}Form.svelte';
 </script>
 
 <svelte:head>

@@ -1,16 +1,16 @@
 <!-- Generated once by nise; owned by this application. Nise will not overwrite it. -->
 <script lang="ts">
-	import { invalidateAll } from '$app/navigation';
+	import { refreshAll } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import Pagination from '$lib/components/ui/Pagination.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import Table from '$lib/components/ui/Table.svelte';
-	import { toaster } from '$lib/components/ui/toast.svelte';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import Pagination from '#lib/components/ui/Pagination.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import Table from '#lib/components/ui/Table.svelte';
+	import { toaster } from '#lib/components/ui/toast.svelte.ts';
 	import {
 		cancelReservation,
 		checkOutReservation,
@@ -21,9 +21,9 @@
 		type Reservation,
 		type ReservationPage,
 		type ReservationState
-	} from '$lib/features/workbench/api';
-	import { session } from '$lib/session.svelte';
-	import { listHref, listQuery, readListState } from '$lib/table/list-state';
+	} from '#lib/features/workbench/api.ts';
+	import { session } from '#lib/session.svelte.ts';
+	import { listHref, listQuery, readListState } from '#lib/table/list-state.ts';
 
 	const orgId = $derived(page.params.orgId ?? '');
 	const mayManageOthers = $derived(session.can('reservations.manage'));
@@ -93,7 +93,7 @@
 		try {
 			await action(orgId, reservation.id);
 			toaster.success(success);
-			await invalidateAll();
+			await refreshAll();
 			// The list is re-read rather than patched in place. A local edit
 			// would show a state the server may not have reached — and these
 			// commands can be refused for reasons the browser cannot see, such

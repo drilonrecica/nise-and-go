@@ -2,18 +2,18 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 
-	import { api } from '$lib/api/client';
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import ConfirmDialog from '$lib/components/ui/ConfirmDialog.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import Table from '$lib/components/ui/Table.svelte';
-	import { toaster } from '$lib/components/ui/toast.svelte';
-	import { session, type SessionSummary } from '$lib/session.svelte';
+	import { api } from '#lib/api/client.ts';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import ConfirmDialog from '#lib/components/ui/ConfirmDialog.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import Field from '#lib/components/ui/Field.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import Table from '#lib/components/ui/Table.svelte';
+	import { toaster } from '#lib/components/ui/toast.svelte.ts';
+	import { session, type SessionSummary } from '#lib/session.svelte.ts';
 
 	let sessions = $state<SessionSummary[] | null>(null);
 	let listFailure = $state<unknown>(null);

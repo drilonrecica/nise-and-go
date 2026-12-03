@@ -113,9 +113,9 @@ Each nonce is 128 bits from `crypto/rand`, minted on the first `Nonce(ctx)` call
 
 Three requirements on the generated SvelteKit project, all in `[app]`-owned files:
 
-**Leave `kit.csp` unset in `svelte.config.js`.** For prerendered output SvelteKit emits its policy as a `<meta http-equiv>` tag, where `frame-ancestors` and `report-uri` are ignored. Two policies both apply, as their intersection, and nobody debugging a blocked resource should have to find a second one hiding in the markup. The Go response header is the single authoritative policy.
+**Leave `csp` unset in the `sveltekit()` options in `vite.config.ts`.** For prerendered output SvelteKit emits its policy as a `<meta http-equiv>` tag, where `frame-ancestors` and `report-uri` are ignored. Two policies both apply, as their intersection, and nobody debugging a blocked resource should have to find a second one hiding in the markup. The Go response header is the single authoritative policy.
 
-**Leave `kit.inlineStyleThreshold` at its default of 0.** Raising it inlines stylesheets into the page, which would need hashes in `style-src`.
+**Leave `inlineStyleThreshold` at its default of 0.** Raising it inlines stylesheets into the page, which would need hashes in `style-src`.
 
 **Write no literal `style` attribute** in `app.html` or in a component. Use a class or the `style:` directive; `style:` compiles to CSSOM property writes, which CSP does not govern. Svelte 5 transitions are safe — they animate through the Web Animations API, which CSP does not govern either. (The SvelteKit configuration docs still say transitions require inline styles. That describes Svelte 4 and is stale.)
 

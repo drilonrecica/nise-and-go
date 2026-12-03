@@ -28,6 +28,15 @@ export interface Sort {
 	direction: 'asc' | 'desc';
 }
 
+/**
+ * The part of a URL a list reads. A plain `URL` satisfies it, and so does
+ * SvelteKit's read-only `page.url`, which a mutable `URL` parameter would refuse.
+ */
+export interface ListURL {
+	readonly pathname: string;
+	readonly searchParams: { get(name: string): string | null };
+}
+
 /** Everything a list page reads out of its URL. */
 export interface ListState {
 	/** The free-text search, or an empty string. */
@@ -62,7 +71,7 @@ export interface ListChange {
  * pasted — out of the request sent to the API, and out of the cursor binding
  * that the API derives from it.
  */
-export function readListState(url: URL, filters: readonly string[] = []): ListState {
+export function readListState(url: ListURL, filters: readonly string[] = []): ListState {
 	const query = url.searchParams;
 	const state: ListState = {
 		search: (query.get(listParams.search) ?? '').trim(),
@@ -105,7 +114,7 @@ export function readListState(url: URL, filters: readonly string[] = []): ListSt
  * URL, which is what keeps the back button, the browser's history entries, and
  * a cache key all agreeing about whether anything changed.
  */
-export function listHref(url: URL, change: ListChange, filters: readonly string[] = []): string {
+export function listHref(url: ListURL, change: ListChange, filters: readonly string[] = []): string {
 	const current = readListState(url, filters);
 	const paging = change.after !== undefined || change.before !== undefined;
 

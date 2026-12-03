@@ -9,9 +9,9 @@ import (
 
 // Minimum versions pinned in docs/toolchain.md. These are the golden
 // profile's floor, not the exact verified patch version: toolchain.md is
-// explicit that no older 22.x Node has been verified (so 22.22.2 is the
-// floor, not a ceiling) and that Go's own directive is "go 1.26.0" (the
-// verified 1.26.7 toolchain is a specific installation of that same
+// explicit that no older 26.x Node has been verified (so 26.14.0 is the
+// floor, not a ceiling) and that Go's own directive is "go 1.27.0" (the
+// verified 1.27.4 toolchain is a specific installation of that same
 // line, not a separate requirement). They are declared once, here, as
 // unexported package-level values — not exported, not mutated after
 // initialization, and not read from any external source — the same
@@ -19,9 +19,9 @@ import (
 // spinnerFrames already use for fixed configuration data; this is not
 // the mutable global state constraints.md §3 rules out.
 var (
-	minGoVersion   = mustParseVersion("1.26.0")
-	minNodeVersion = mustParseVersion("22.22.2")
-	minPnpmVersion = mustParseVersion("10.33.0")
+	minGoVersion   = mustParseVersion("1.27.0")
+	minNodeVersion = mustParseVersion("26.14.0")
+	minPnpmVersion = mustParseVersion("12.25.1")
 )
 
 func mustParseVersion(s string) Version {
@@ -51,7 +51,7 @@ func checkNode(ctx context.Context, r Runner, timeout time.Duration) Check {
 		command: "node",
 		args:    []string{"--version"},
 		min:     &minNodeVersion,
-		install: "Install Node.js 22 LTS (>= " + minNodeVersion.String() + ") from https://nodejs.org/, or via nvm.",
+		install: "Install Node.js 26 LTS (>= " + minNodeVersion.String() + ") from https://nodejs.org/, or via nvm.",
 	})
 }
 
@@ -63,7 +63,7 @@ func checkPnpm(ctx context.Context, r Runner, timeout time.Duration) Check {
 		command: "pnpm",
 		args:    []string{"--version"},
 		min:     &minPnpmVersion,
-		install: "Enable pnpm " + minPnpmVersion.String() + " via Corepack: `corepack enable && corepack use pnpm@" + minPnpmVersion.String() + "`.",
+		install: "Enable pnpm " + minPnpmVersion.String() + " via Corepack, which Node no longer bundles: `npm install --global corepack && corepack enable && corepack use pnpm@" + minPnpmVersion.String() + "`.",
 	})
 }
 

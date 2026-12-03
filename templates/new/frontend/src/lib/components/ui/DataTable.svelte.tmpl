@@ -3,10 +3,10 @@
 	import { createTable, getCoreRowModel, type ColumnDef, type Row as TableRow } from '@tanstack/table-core';
 	import type { Snippet } from 'svelte';
 
-	import Icon from '$lib/components/ui/Icon.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import Table from '$lib/components/ui/Table.svelte';
-	import { ariaSort, listHref, nextSort, type Sort } from '$lib/table/list-state';
+	import Icon from '#lib/components/ui/Icon.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import Table from '#lib/components/ui/Table.svelte';
+	import { ariaSort, listHref, nextSort, type Sort } from '#lib/table/list-state.ts';
 
 	let {
 		caption,

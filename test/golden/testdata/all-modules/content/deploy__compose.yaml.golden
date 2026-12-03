@@ -115,7 +115,7 @@ services:
         condition: service_completed_successfully
 
   db:
-    image: docker.io/library/postgres:17.6-alpine
+    image: docker.io/library/postgres:17.12-alpine
     environment:
       POSTGRES_USER: myapp
       POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD}

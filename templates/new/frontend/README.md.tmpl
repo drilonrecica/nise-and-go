@@ -204,7 +204,7 @@ frontend/  →  ../internal/platform/webui/embedded/client/
 it, so the built application has to land inside the Go package that embeds
 it. Pointing `adapter-static` at that directory is how this project keeps
 `frontend/` free of Go files and `internal/platform/webui/` free of frontend
-sources. The output path is set in `svelte.config.js`.
+sources. The output path is set in the `sveltekit()` options in `vite.config.ts`.
 
 The adapter **deletes its output directory before every build**. Nothing may
 be committed inside `embedded/client/`; the committed placeholder that keeps
@@ -221,7 +221,7 @@ removes the build and returns to the placeholder.
 
 `src/routes/+layout.ts` sets `ssr = false` and `prerender = false` for the
 whole tree, so the build produces exactly one HTML document: the
-`fallback: 'index.html'` page named in `svelte.config.js`. The Go server
+`fallback: 'index.html'` page named in `vite.config.ts`. The Go server
 serves that document for every path it does not recognise as an asset, and
 client-side routing takes it from there.
 
@@ -242,12 +242,12 @@ fails closed rather than serving a page the policy would blank.
 
 ## Two settings that must stay at their defaults
 
-- **`kit.csp` is unset.** The Go server sends the single authoritative
+- **`csp` is unset.** The Go server sends the single authoritative
   Content Security Policy as a response header. SvelteKit would emit a
   second one as a `<meta http-equiv>` tag for prerendered output, where
   `frame-ancestors` and `report-uri` are ignored and the two policies apply
   as their intersection.
-- **`kit.inlineStyleThreshold` is 0.** Raising it inlines stylesheets into
+- **`inlineStyleThreshold` is 0.** Raising it inlines stylesheets into
   the page, which `style-src 'self'` blocks.
 
 ## No inline `style` attribute

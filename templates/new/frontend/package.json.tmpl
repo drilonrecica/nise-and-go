@@ -35,5 +35,9 @@
 {{- range $i, $d := .FrontendDeps }}{{if $i}},{{end}}
     "{{$d.Name}}": "{{$d.Version}}"
 {{- end }}
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

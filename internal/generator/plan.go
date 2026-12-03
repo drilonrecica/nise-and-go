@@ -174,6 +174,7 @@ type templateData struct {
 	NodeVersion         string
 	NodeMajor           string
 	PnpmVersion         string
+	CorepackVersion     string
 	PackageManager      string
 	FrontendDeps        []Dependency
 	FrontendRuntimeDeps []Dependency
@@ -229,6 +230,7 @@ func newTemplateData(opts Options) templateData {
 		NodeVersion:            NodeVersion,
 		NodeMajor:              NodeMajor,
 		PnpmVersion:            PnpmVersion,
+		CorepackVersion:        CorepackVersion,
 		PackageManager:         "pnpm@" + PnpmVersion,
 		FrontendDeps:           FrontendDependencies(),
 		FrontendRuntimeDeps:    FrontendRuntimeDependencies(),

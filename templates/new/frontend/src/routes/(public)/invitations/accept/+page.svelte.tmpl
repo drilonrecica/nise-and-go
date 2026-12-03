@@ -5,12 +5,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import { api } from '$lib/api/client';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import { createForm, mustMatch, rules } from '$lib/forms.svelte';
+	import { api } from '#lib/api/client.ts';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Field from '#lib/components/ui/Field.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import { createForm, mustMatch, rules } from '#lib/forms.svelte.ts';
 
 	// The invitation token is in the link somebody was emailed. Nothing looks
 	// it up before the form is submitted: an endpoint that told a holder

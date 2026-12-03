@@ -24,10 +24,14 @@
 # Update one deliberately, with:
 #   docker buildx imagetools inspect <image>:<tag>
 
-FROM node:{{.NodeMajor}}-bookworm-slim@{{.NodeImageDigest}} AS frontend
+FROM node:{{.NodeMajor}}-trixie-slim@{{.NodeImageDigest}} AS frontend
 WORKDIR /src
-RUN corepack enable && corepack prepare {{.PackageManager}} --activate
-COPY frontend/package.json frontend/pnpm-lock.yaml* ./frontend/
+# Node no longer bundles Corepack, so the pinned one is installed first.
+RUN npm install --global corepack@{{.CorepackVersion}} \
+ && corepack enable && corepack prepare {{.PackageManager}} --activate
+# pnpm-workspace.yaml is optional, and is where pnpm keeps this project's
+# settings — including any minimumReleaseAge exclusions an install recorded.
+COPY frontend/package.json frontend/pnpm-lock.yaml* frontend/pnpm-workspace.yaml* ./frontend/
 # The lockfile is required, and its absence is reported here rather than by
 # pnpm — because pnpm's own message suggests `--no-frozen-lockfile`, which is
 # the wrong answer for a production image. An image built from unpinned

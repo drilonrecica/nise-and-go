@@ -5,12 +5,12 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import Button from '$lib/components/ui/Button.svelte';
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import { createForm, rules } from '$lib/forms.svelte';
-	import { safeNext, session } from '$lib/session.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Field from '#lib/components/ui/Field.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import { createForm, rules } from '#lib/forms.svelte.ts';
+	import { safeNext, session } from '#lib/session.svelte.ts';
 
 	const schema = v.object({ email: rules.email, password: rules.currentPassword });
 

@@ -1,6 +1,6 @@
 <!-- Generated once by nise; owned by this application. Nise will not overwrite it. -->
 <script lang="ts">
-	import Select from '$lib/components/ui/Select.svelte';
+	import Select from '#lib/components/ui/Select.svelte';
 	import {
 		availableLocales,
 		chooseLocale,
@@ -8,8 +8,8 @@
 		hasMultipleLocales,
 		localeNames,
 		type Locale
-	} from '$lib/i18n';
-	import { m } from '$lib/paraglide/messages';
+	} from '#lib/i18n.ts';
+	import { m } from '#lib/paraglide/messages.js';
 
 	let { id = 'locale-control' }: { id?: string } = $props();
 </script>

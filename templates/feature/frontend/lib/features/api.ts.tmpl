@@ -7,8 +7,8 @@
 // credentials, and cancellation. A component that called fetch directly would
 // be the request that eventually goes out without one of those.
 
-import { api } from '$lib/api/client';
-import type { components } from '$lib/api/schema';
+import { api } from '#lib/api/client.ts';
+import type { components } from '#lib/api/schema.js';
 
 /** One {{.Singular}}, as the API describes it. */
 export type {{.Type}} = components['schemas']['{{.Type}}'];

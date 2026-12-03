@@ -3,16 +3,16 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import Button from '$lib/components/ui/Button.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import Pagination from '$lib/components/ui/Pagination.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import Table from '$lib/components/ui/Table.svelte';
-	import { list{{.TitlePlural}}, type {{.Type}}Page } from '$lib/features/{{.Singular}}/api';
-	import { session } from '$lib/session.svelte';
-	import { listHref, listQuery, readListState } from '$lib/table/list-state';
+	import Button from '#lib/components/ui/Button.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import Pagination from '#lib/components/ui/Pagination.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import Table from '#lib/components/ui/Table.svelte';
+	import { list{{.TitlePlural}}, type {{.Type}}Page } from '#lib/features/{{.Singular}}/api.ts';
+	import { session } from '#lib/session.svelte.ts';
+	import { listHref, listQuery, readListState } from '#lib/table/list-state.ts';
 
 	// An action the session cannot perform is not offered. A courtesy, never a
 	// control: the server refuses the request either way.
@@ -60,7 +60,7 @@
 	// every keystroke somebody submitted.
 	async function submitSearch(event: SubmitEvent) {
 		event.preventDefault();
-		await goto(listHref(page.url, { search }, filters), { replaceState: true, keepFocus: true });
+		await goto(listHref(page.url, { search }, filters), { replace: true, reset: false });
 	}
 
 	const nextHref = $derived(

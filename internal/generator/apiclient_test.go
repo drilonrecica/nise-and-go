@@ -44,7 +44,7 @@ func TestGeneratedAPIClientHandlesProblems(t *testing.T) {
 			"cursorExpired: 'cursor_expired'",
 		},
 		"frontend/src/lib/components/ui/ProblemAlert.svelte": {
-			"import { isRetryable, problemMessage } from '$lib/api/problem';",
+			"import { isRetryable, problemMessage } from '#lib/api/problem.ts';",
 			"Reference: {shown.requestID}",
 		},
 	}

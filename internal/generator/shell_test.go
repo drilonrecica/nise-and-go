@@ -17,7 +17,7 @@ func TestGeneratedApplicationShell(t *testing.T) {
 		// Every route lives inside the authenticated group, so the shell is
 		// the layout rather than something each page remembers to import.
 		"frontend/src/routes/(app)/+layout.svelte": {
-			"import AppShell from '$lib/components/shell/AppShell.svelte';",
+			"import AppShell from '#lib/components/shell/AppShell.svelte';",
 			"<AppShell name=",
 		},
 		"frontend/src/lib/components/shell/AppShell.svelte": {
@@ -52,7 +52,7 @@ func TestGeneratedApplicationShell(t *testing.T) {
 			`aria-current="page"`,
 		},
 		"frontend/src/lib/components/shell/SidebarNav.svelte": {
-			"import { isCurrent, navigation } from '$lib/navigation';",
+			"import { isCurrent, navigation } from '#lib/navigation.ts';",
 			`aria-current={current ? 'page' : undefined}`,
 			// Collapsed hides the label visually and keeps it in the
 			// accessibility tree; display:none would leave an unlabelled link.
@@ -94,7 +94,7 @@ func TestGeneratedApplicationShell(t *testing.T) {
 		"frontend/src/lib/components/shell/Sidebar.svelte",
 		"frontend/src/lib/components/shell/NavDrawer.svelte",
 	} {
-		if !strings.Contains(content[path], "import SidebarNav from '$lib/components/shell/SidebarNav.svelte';") {
+		if !strings.Contains(content[path], "import SidebarNav from '#lib/components/shell/SidebarNav.svelte';") {
 			t.Errorf("%s does not draw the shared navigation list", path)
 		}
 	}
@@ -106,7 +106,7 @@ func TestGeneratedApplicationShell(t *testing.T) {
 		if !strings.HasPrefix(path, "frontend/src/") || path == "frontend/src/lib/navigation.ts" {
 			continue
 		}
-		if !strings.Contains(body, "from '$lib/navigation'") {
+		if !strings.Contains(body, "from '#lib/navigation.ts'") {
 			continue
 		}
 		switch path {

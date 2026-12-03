@@ -92,7 +92,7 @@ own container is already listening on it.
 | `--app-port` | `8081` | Where the Go server listens, behind the proxy. Ignored with `--embedded`. |
 | `--vite-port` | `5173` | Where Vite listens, behind the proxy. |
 | `--db-port` | `5432` | The loopback port the PostgreSQL container publishes. |
-| `--db-image` | `docker.io/library/postgres:17.6-alpine` | The PostgreSQL image. Always an exact tag. |
+| `--db-image` | `docker.io/library/postgres:17.12-alpine` | The PostgreSQL image. Always an exact tag. |
 | `--no-db` | off | Do not start PostgreSQL at all. |
 | `--stop-db` | off | Stop the container on exit instead of leaving it running. |
 | `--container-runtime` | `auto` | `auto`, `docker`, or `podman`. |

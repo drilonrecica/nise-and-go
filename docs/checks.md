@@ -4,7 +4,7 @@ This page lists every automated check on this repository, what defect class
 it protects against, and how to run it locally. The hermetic checks in
 `.github/workflows/ci.yml` run the same commands `make check` does. CI also
 runs the explicitly service-backed `make migration-test` gate against
-PostgreSQL 17.6; it cannot be folded into a command that works without an
+PostgreSQL 17.12; it cannot be folded into a command that works without an
 external database.
 
 **A check is never weakened to make a change pass.** If a check is wrong,
@@ -136,7 +136,7 @@ clean database or one of its explicitly supported historical release schemas.
 The target generates a fresh application, applies a local `replace` for this
 checkout, and invokes that application's own race-enabled migration matrix.
 It requires `TEST_DATABASE_URL`; the configured role must have `CREATEDB` on
-disposable test infrastructure. CI supplies PostgreSQL 17.6 and calls this
+disposable test infrastructure. CI supplies PostgreSQL 17.12 and calls this
 target in a dedicated Linux job. Ordinary unit-test jobs skip the outer probe
 unless `NISE_MIGRATION_MATRIX=1`, preventing three OS legs from each trying to
 provision an undeclared database while making the dedicated gate non-skippable.
@@ -243,7 +243,7 @@ and `windows-latest`; `lint`, `generation-diff`, and `docs-check` run on
 
 ## Frontend targets are not wired in yet
 
-`docs/toolchain.md` pins Node 22.22.2 and pnpm 10.33.0 because a later task
+`docs/toolchain.md` pins Node 26.14.0 and pnpm 12.25.1 because a later task
 (`nise new`, generating a SvelteKit project under `templates/`) needs them.
 This repository does not yet contain a `package.json` anywhere, so `ci.yml`
 does not set up Node or pnpm today — there is nothing for such a step to

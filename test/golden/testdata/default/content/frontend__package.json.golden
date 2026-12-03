@@ -3,9 +3,9 @@
   "version": "0.0.0",
   "private": true,
   "type": "module",
-  "packageManager": "pnpm@10.33.0",
+  "packageManager": "pnpm@12.25.1",
   "engines": {
-    "node": ">=22.22.2"
+    "node": ">=26.14.0"
   },
   "scripts": {
     "dev": "vite dev",
@@ -28,28 +28,32 @@
   },
   "dependencies": {
     "@tanstack/table-core": "8.21.3",
-    "valibot": "1.1.0"
+    "valibot": "1.5.0"
   },
   "devDependencies": {
-    "@sveltejs/adapter-static": "3.0.10",
-    "@sveltejs/kit": "2.70.3",
-    "@sveltejs/vite-plugin-svelte": "7.3.0",
-    "@playwright/test": "1.62.1",
-    "@tailwindcss/vite": "4.3.3",
-    "@vitest/browser": "4.1.11",
-    "@vitest/browser-playwright": "4.1.11",
-    "@biomejs/biome": "2.5.11",
-    "axe-core": "4.13.0",
-    "@inlang/paraglide-js": "2.25.0",
-    "@inlang/plugin-message-format": "4.1.0",
+    "@sveltejs/adapter-static": "4.0.1",
+    "@sveltejs/kit": "3.4.1",
+    "@sveltejs/vite-plugin-svelte": "7.3.2",
+    "@playwright/test": "1.65.2",
+    "@tailwindcss/vite": "4.3.5",
+    "@vitest/browser": "5.1.2",
+    "@vitest/browser-playwright": "5.1.2",
+    "@biomejs/biome": "2.6.9",
+    "axe-core": "4.14.1",
+    "@inlang/paraglide-js": "3.2.2",
+    "@inlang/plugin-message-format": "4.6.2",
     "openapi-typescript": "7.13.0",
-    "playwright": "1.62.1",
-    "svelte": "5.56.10",
-    "svelte-check": "4.7.6",
-    "tailwindcss": "4.3.3",
-    "typescript": "5.9.3",
-    "vite": "8.2.2",
-    "vitest": "4.1.11",
-    "vitest-browser-svelte": "3.0.0"
+    "playwright": "1.65.2",
+    "svelte": "5.60.0",
+    "svelte-check": "4.7.9",
+    "tailwindcss": "4.3.5",
+    "typescript": "6.0.3",
+    "vite": "8.4.1",
+    "vitest": "5.1.2",
+    "vitest-browser-svelte": "3.1.0"
+  },
+  "imports": {
+    "#lib": "./src/lib/index.js",
+    "#lib/*": "./src/lib/*"
   }
 }

@@ -2,17 +2,17 @@
 <script lang="ts">
 	import { page } from '$app/state';
 
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import Checkbox from '$lib/components/ui/Checkbox.svelte';
-	import EmptyState from '$lib/components/ui/EmptyState.svelte';
-	import Pagination from '$lib/components/ui/Pagination.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
-	import Table from '$lib/components/ui/Table.svelte';
-	import { listResources, type ResourcePage } from '$lib/features/workbench/api';
-	import { session } from '$lib/session.svelte';
-	import { listHref, listQuery, readListState } from '$lib/table/list-state';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Checkbox from '#lib/components/ui/Checkbox.svelte';
+	import EmptyState from '#lib/components/ui/EmptyState.svelte';
+	import Pagination from '#lib/components/ui/Pagination.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
+	import Table from '#lib/components/ui/Table.svelte';
+	import { listResources, type ResourcePage } from '#lib/features/workbench/api.ts';
+	import { session } from '#lib/session.svelte.ts';
+	import { listHref, listQuery, readListState } from '#lib/table/list-state.ts';
 
 	const orgId = $derived(page.params.orgId ?? '');
 

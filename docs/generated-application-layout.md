@@ -64,8 +64,7 @@ Ownership is also readable from the path. The directory names `store/`, `openapi
 │   ├── README.md                      [app]   states that pnpm build writes into internal/platform/webui
 │   ├── package.json                   [app]
 │   ├── pnpm-lock.yaml                 [app]   committed
-│   ├── svelte.config.js               [app]   adapter-static output path; see Embedding below
-│   ├── vite.config.ts                 [app]
+│   ├── vite.config.ts                 [app]   SvelteKit config, incl. adapter-static output path; see Embedding below
 │   ├── vitest.config.ts               [app]   Node-only API-client unit suite; browser tests arrive later
 │   ├── tsconfig.json                  [app]
 │   ├── static/                        [app]   favicon and other served-as-is files
@@ -245,7 +244,7 @@ One binary carries the migrations, the mail templates, and the built frontend. `
 The frontend is the one that needs explanation. `frontend/` is a pnpm project with no Go in it, so the static adapter writes its output into the Go package instead:
 
 ```js
-// frontend/svelte.config.js
+// frontend/vite.config.ts, inside sveltekit({ ... })
 adapter({
   pages: '../internal/platform/webui/embedded/client',
   assets: '../internal/platform/webui/embedded/client',
@@ -271,7 +270,7 @@ Three details matter:
 
 | Artifact | Path | Generator | Owner |
 |---|---|---|---|
-| Strict chi server bindings | `internal/platform/httpapi/openapigen/openapi.gen.go` | oapi-codegen v2.8.0 | `[nise]` |
+| Strict chi server bindings | `internal/platform/httpapi/openapigen/openapi.gen.go` | oapi-codegen v2.9.0 | `[nise]` |
 | Typed SQL access | `internal/features/<feature>/store/` | sqlc | `[nise]` |
 | TypeScript models | `frontend/src/lib/api/schema.d.ts` | openapi-typescript 7.13.0 | `[nise]` |
 | Built SPA | `internal/platform/webui/embedded/client/` | `pnpm build` | `[nise]`, not committed |

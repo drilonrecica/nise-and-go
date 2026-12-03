@@ -113,7 +113,7 @@ handlers implement the context-and-request-object strict interface.
 
 ## Server generation
 
-The generated project pins oapi-codegen v2.8.0 in its `go.mod` tool block.
+The generated project pins oapi-codegen v2.9.0 in its `go.mod` tool block.
 Both supported regeneration paths resolve that exact module version:
 
 ```sh
@@ -135,7 +135,7 @@ readable source document is authoritative; request-validation behavior is
 implemented and tested at the transport boundary rather than implied by an
 unused embedded document.
 
-The application-owned generation config vendors oapi-codegen v2.8.0's two
+The application-owned generation config vendors oapi-codegen v2.9.0's two
 strict server templates inline using its supported `user-templates` option.
 The request template adds an injected decoder option; the response template
 passes an injected size checker into response visitors before headers commit.

@@ -54,14 +54,14 @@ func TestCheckGo(t *testing.T) {
 	t.Run("ok", func(t *testing.T) {
 		t.Parallel()
 		r := &fakeRunner{outputs: map[string]string{
-			"go version": "go version go1.26.5-X:nodwarf5 linux/amd64\n",
+			"go version": "go version go1.27.4-X:nodwarf5 linux/amd64\n",
 		}}
 		got := checkGo(context.Background(), r, time.Second)
 		if got.Status != StatusOK {
 			t.Fatalf("Status = %v, want %v (Found=%q Remedy=%q)", got.Status, StatusOK, got.Found, got.Remedy)
 		}
-		if got.Found != "go 1.26.5" {
-			t.Errorf("Found = %q, want %q", got.Found, "go 1.26.5")
+		if got.Found != "go 1.27.4" {
+			t.Errorf("Found = %q, want %q", got.Found, "go 1.27.4")
 		}
 	})
 
@@ -107,18 +107,18 @@ func TestCheckGo(t *testing.T) {
 
 func TestCheckNode(t *testing.T) {
 	t.Parallel()
-	r := &fakeRunner{outputs: map[string]string{"node --version": "v22.22.2\n"}}
+	r := &fakeRunner{outputs: map[string]string{"node --version": "v26.14.0\n"}}
 	got := checkNode(context.Background(), r, time.Second)
-	if got.Status != StatusOK || got.Found != "node 22.22.2" {
+	if got.Status != StatusOK || got.Found != "node 26.14.0" {
 		t.Errorf("got %+v", got)
 	}
 }
 
 func TestCheckPnpm(t *testing.T) {
 	t.Parallel()
-	r := &fakeRunner{outputs: map[string]string{"pnpm --version": "10.33.0\n"}}
+	r := &fakeRunner{outputs: map[string]string{"pnpm --version": "12.25.1\n"}}
 	got := checkPnpm(context.Background(), r, time.Second)
-	if got.Status != StatusOK || got.Found != "pnpm 10.33.0" {
+	if got.Status != StatusOK || got.Found != "pnpm 12.25.1" {
 		t.Errorf("got %+v", got)
 	}
 }

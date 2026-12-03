@@ -3,12 +3,12 @@
 	import { untrack } from 'svelte';
 	import * as v from 'valibot';
 
-	import Button from '$lib/components/ui/Button.svelte';
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import { createForm } from '$lib/forms.svelte';
-	import type { {{.Type}}Input } from '$lib/features/{{.Singular}}/api';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Field from '#lib/components/ui/Field.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import { createForm } from '#lib/forms.svelte.ts';
+	import type { {{.Type}}Input } from '#lib/features/{{.Singular}}/api.ts';
 
 	let {
 		initial,

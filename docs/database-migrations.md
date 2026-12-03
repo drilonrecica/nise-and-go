@@ -91,5 +91,5 @@ embedded in production binaries, and exist only to prove forward migration to
 the current embedded head.
 
 Run the matrix locally with `make migration-test`. Repository CI runs the same
-target against PostgreSQL 17.6, so a green build cannot silently skip both the
+target against PostgreSQL 17.12, so a green build cannot silently skip both the
 clean-install and supported-upgrade paths.

@@ -1,7 +1,9 @@
 // Generated once by nise; owned by this application. Nise will not overwrite it.
 
 import { paraglideVitePlugin } from '@inlang/paraglide-js';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
+import { vitePreprocess } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
 
@@ -27,6 +29,32 @@ export default defineConfig({
 			disableAsyncLocalStorage: true
 		}),
 		tailwindcss(),
-		sveltekit()
+		/**
+		 * `pnpm build` writes OUTSIDE this directory, into the Go package that
+		 * embeds it. That is deliberate: `go:embed` cannot reach outside the
+		 * directory of the package that declares it, and this project keeps
+		 * `frontend/` free of Go files and `internal/platform/webui/` free of
+		 * frontend sources. See ./README.md and internal/platform/webui/webui.go.
+		 *
+		 * Two settings are deliberately left at their defaults and must stay there:
+		 *
+		 *   - `csp` is unset. For prerendered output SvelteKit would emit its
+		 *     policy as a <meta http-equiv> tag, where `frame-ancestors` and
+		 *     `report-uri` are ignored, and two policies would then apply as their
+		 *     intersection. The Go response header is the single authoritative
+		 *     Content Security Policy.
+		 *   - `inlineStyleThreshold` is 0. Raising it inlines stylesheets into
+		 *     the page, which the strict `style-src 'self'` policy blocks.
+		 */
+		sveltekit({
+			preprocess: vitePreprocess(),
+			adapter: adapter({
+				pages: '../internal/platform/webui/embedded/client',
+				assets: '../internal/platform/webui/embedded/client',
+				fallback: 'index.html',
+				precompress: false,
+				strict: true
+			})
+		})
 	]
 });

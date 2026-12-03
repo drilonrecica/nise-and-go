@@ -262,13 +262,12 @@ myapp/
 │   ├── README.md                 [app]
 │   └── compose.yaml              [app]
 │
-├── frontend/                     SvelteKit 2 / Svelte 5 on adapter-static
+├── frontend/                     SvelteKit 3 / Svelte 5 on adapter-static
 │   ├── .gitignore                [app]
 │   ├── README.md                 [app]
 │   ├── package.json              [app]   exact versions, packageManager pinned
-│   ├── svelte.config.js          [app]   adapter output path into the Go package
 │   ├── tsconfig.json             [app]
-│   ├── vite.config.ts            [app]
+│   ├── vite.config.ts            [app]   SvelteKit config; adapter output path into the Go package
 │   ├── vitest.config.ts          [app]   Node-only API-client unit config
 │   ├── src/
 │   │   ├── app.css               [app]   Tailwind entry; restores the a11y announcer
@@ -375,7 +374,7 @@ files and omitted directories.
   test, an eight-connection server limit, forced cleanup, protected connection
   material, local skip behavior, and CI-required configuration. The migration
   matrix proves clean installs and every committed supported release fixture;
-  repository CI runs it against PostgreSQL 17.6.
+  repository CI runs it against PostgreSQL 17.12.
 - **Feature-local SQL safety checks** through pinned `sqlc vet`: unbounded
   `DELETE` and `UPDATE` plus every `TRUNCATE` fail, every config must keep
   generated Go inside its own `store/`, and the command is an explicit no-op
@@ -404,7 +403,7 @@ files and omitted directories.
   policies, a fixed protected middleware core, explicit application slots,
   and API `404` responses that never fall through to the SPA.
 - **Authoritative OpenAPI and strict chi bindings** with an explicit
-  application adapter, compile-time interface completeness, a pinned v2.8.0
+  application adapter, compile-time interface completeness, a pinned v2.9.0
   generator, byte-identical regeneration, and a non-mutating stale-output
   gate. `GET /api/v1/` returns the direct version resource, while collections
   use explicit non-null `{items,page}` contracts.

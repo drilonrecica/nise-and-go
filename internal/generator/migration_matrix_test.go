@@ -54,7 +54,7 @@ func TestCIRunsGeneratedMigrationMatrixAgainstPostgres(t *testing.T) {
 	}
 	for _, contract := range []string{
 		"migration-test:",
-		"image: postgres:17.6-alpine",
+		"image: postgres:17.12-alpine",
 		"make migration-test",
 		"TEST_DATABASE_URL:",
 		"TEST_DATABASE_PASSWORD:",

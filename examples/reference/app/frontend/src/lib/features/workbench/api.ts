@@ -12,8 +12,8 @@
 // one, and a request that guessed would be a request whose meaning depends on
 // data the caller cannot see.
 
-import { api } from '$lib/api/client';
-import type { components } from '$lib/api/schema';
+import { api } from '#lib/api/client.ts';
+import type { components } from '#lib/api/schema.js';
 
 /** One piece of shared equipment. */
 export type Resource = components['schemas']['Resource'];

@@ -52,14 +52,14 @@ nise doctor
 
 ```
 [OK] go
-    found:    go 1.26.5
-    required: go 1.26.0 or newer
+    found:    go 1.27.4
+    required: go 1.27.0 or newer
 [OK] node
-    found:    node 22.22.2
-    required: node 22.22.2 or newer
+    found:    node 26.14.0
+    required: node 26.14.0 or newer
 [OK] pnpm
-    found:    pnpm 10.33.0
-    required: pnpm 10.33.0 or newer
+    found:    pnpm 12.25.1
+    required: pnpm 12.25.1 or newer
 [OK] container-runtime
     found:    docker 29.6.2
     required: Docker or Podman

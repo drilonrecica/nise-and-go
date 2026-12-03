@@ -54,8 +54,8 @@ on Linux, macOS, and Windows:
   macOS and Windows. Nise does not pin a specific container runtime version
   (see toolchain.md).
 - The maintainer's day-to-day development environment is Linux — it is the
-  environment the exact verified versions in `docs/toolchain.md` (Go 1.26.7,
-  Node 22.22.2, pnpm 10.33.0, Docker 29.6.2, Podman 5.8.4) were captured on —
+  environment the exact verified versions in `docs/toolchain.md` (Go 1.27.4,
+  Node 26.14.0, pnpm 12.25.1, Docker 29.6.2, Podman 5.8.4) were captured on —
   but Linux is not the *only* supported development platform. macOS and
   Windows contributors are expected to work, subject to the CI caveat below:
   a contributor's own macOS or Windows machine has not been verified against
@@ -95,7 +95,7 @@ GitHub offers no hosted runner for two of the three.
 The `lint`, `generation-diff`, `docs-check`, and PostgreSQL migration-matrix
 jobs run on `ubuntu-latest` only. The first three are static-analysis and
 file-content checks whose result does not depend on OS or architecture. The
-migration job is a service integration check: it provisions PostgreSQL 17.6
+migration job is a service integration check: it provisions PostgreSQL 17.12
 and proves the generated clean-install and supported-upgrade paths, not host-OS
 portability.
 

@@ -16,9 +16,9 @@ import (
 // just the one invocation they care about.
 func allToolsHealthyRunner() *fakeRunner {
 	return &fakeRunner{outputs: map[string]string{
-		"go version":                    "go version go1.26.5-X:nodwarf5 linux/amd64\n",
-		"node --version":                "v22.22.2\n",
-		"pnpm --version":                "10.33.0\n",
+		"go version":                    "go version go1.27.4-X:nodwarf5 linux/amd64\n",
+		"node --version":                "v26.14.0\n",
+		"pnpm --version":                "12.25.1\n",
 		"docker --version":              "Docker version 29.6.2, build dfc4efb\n",
 		"go tool sqlc version":          "v1.31.1\n",
 		"go tool goose --version":       "goose version: v3.27.3\n",
@@ -108,9 +108,9 @@ func TestRunInsideAGeneratedProject(t *testing.T) {
 	writeRecipeFile(t, root, data)
 
 	r := &fakeRunner{outputs: map[string]string{
-		"go version":       "go version go1.26.5-X:nodwarf5 linux/amd64\n",
-		"node --version":   "v22.22.2\n",
-		"pnpm --version":   "10.33.0\n",
+		"go version":       "go version go1.27.4-X:nodwarf5 linux/amd64\n",
+		"node --version":   "v26.14.0\n",
+		"pnpm --version":   "12.25.1\n",
 		"docker --version": "Docker version 29.6.2, build dfc4efb\n",
 	}}
 	report := Run(context.Background(), Options{Runner: r, Timeout: time.Second, WorkDir: nested, NiseVersion: "v0.1.0"})

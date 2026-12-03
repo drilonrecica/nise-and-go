@@ -1,10 +1,10 @@
 <!-- Generated once by nise; owned by this application. Nise will not overwrite it. -->
 <script lang="ts">
-	import { api } from '$lib/api/client';
-	import type { components } from '$lib/api/schema';
-	import Badge from '$lib/components/ui/Badge.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import Skeleton from '$lib/components/ui/Skeleton.svelte';
+	import { api } from '#lib/api/client.ts';
+	import type { components } from '#lib/api/schema.js';
+	import Badge from '#lib/components/ui/Badge.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import Skeleton from '#lib/components/ui/Skeleton.svelte';
 
 	let info = $state<components['schemas']['SystemInfo'] | null>(null);
 	let failure = $state<unknown>(null);

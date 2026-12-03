@@ -3,11 +3,11 @@
 	import { goto } from '$app/navigation';
 	import { page } from '$app/state';
 
-	import Button from '$lib/components/ui/Button.svelte';
-	import Field from '$lib/components/ui/Field.svelte';
-	import Input from '$lib/components/ui/Input.svelte';
-	import ProblemAlert from '$lib/components/ui/ProblemAlert.svelte';
-	import { safeNext, session } from '$lib/session.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import Field from '#lib/components/ui/Field.svelte';
+	import Input from '#lib/components/ui/Input.svelte';
+	import ProblemAlert from '#lib/components/ui/ProblemAlert.svelte';
+	import { safeNext, session } from '#lib/session.svelte.ts';
 
 	// The challenge token travels in the URL because this step is a separate
 	// page and a reload must not lose it. It is not a session: it identifies

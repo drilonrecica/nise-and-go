@@ -480,7 +480,7 @@ func TestResourceFrontendIsACompleteFlow(t *testing.T) {
 	// Every call goes through the application's one client, which supplies the
 	// versioned base, the anti-forgery header, and cancellation.
 	api := content["frontend/src/lib/features/order/api.ts"]
-	if !strings.Contains(api, "import { api } from '$lib/api/client';") {
+	if !strings.Contains(api, "import { api } from '#lib/api/client.ts';") {
 		t.Error("the feature's api.ts does not use the application's client")
 	}
 	for _, page := range []string{
@@ -519,7 +519,7 @@ func TestGeneratedListPutsItsStateInTheURL(t *testing.T) {
 
 	list := planContent(t, resourceOptions())["frontend/src/routes/(app)/orders/+page.svelte"]
 	for _, fragment := range []string{
-		"import { listHref, listQuery, readListState } from '$lib/table/list-state';",
+		"import { listHref, listQuery, readListState } from '#lib/table/list-state.ts';",
 		"readListState(page.url, filters)",
 		"listQuery(listState)",
 		// Paging is navigation: real hrefs, in history, openable in a new tab.
@@ -532,7 +532,7 @@ func TestGeneratedListPutsItsStateInTheURL(t *testing.T) {
 		"error.name === 'AbortError'",
 		// Searching replaces the history entry rather than adding one per
 		// keystroke somebody submitted.
-		"{ replaceState: true, keepFocus: true }",
+		"{ replace: true, reset: false }",
 	} {
 		if !strings.Contains(list, fragment) {
 			t.Errorf("the list page lacks %q", fragment)

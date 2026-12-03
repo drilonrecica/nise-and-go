@@ -17,7 +17,7 @@ import (
 // months later. The registry is spelled out because Podman, unlike Docker,
 // has no implicit docker.io prefix and will otherwise prompt for a registry
 // or fail outright in a non-interactive run.
-const DefaultPostgresImage = "docker.io/library/postgres:17.6-alpine"
+const DefaultPostgresImage = "docker.io/library/postgres:17.12-alpine"
 
 // containerDataDir is where the postgres image stores its cluster. The
 // named volume is mounted here so a restart of the container keeps the

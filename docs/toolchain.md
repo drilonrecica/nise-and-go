@@ -7,13 +7,13 @@ generated project.
 
 ## Go
 
-- Go directive in `go.mod`: `go 1.26.0`. `go build`/`go vet` leave a bare
-  `go 1.26` directive alone, but `go mod tidy` and `go get -tool` rewrite it
-  to the three-component `go 1.26.0` once `tool` directives are present;
+- Go directive in `go.mod`: `go 1.27.0`. `go build`/`go vet` leave a bare
+  `go 1.27` directive alone, but `go mod tidy` and `go get -tool` rewrite it
+  to the three-component `go 1.27.0` once `tool` directives are present;
   this repository keeps the `go mod tidy`-produced form rather than fighting
   a value that reverts on the next tidy (see
   [ADR 0008](adr/0008-toolchain-and-dependencies.md)).
-- Verified development toolchain: Go 1.26.7, linux/amd64.
+- Verified development toolchain: Go 1.27.4, linux/amd64.
 - `GOTOOLCHAIN=local`. Nise does not let `go` silently download a newer
   toolchain; contributors and CI install the pinned version explicitly.
 
@@ -46,8 +46,9 @@ sqlc, goose, or oapi-codegen. That contradicts the standard-library-first
 policy for tool-only weight, so `golangci-lint` is pinned by documented
 version instead:
 
-- **Pinned version: `golangci-lint` v2.11.3** (installed and verified at
-  `/usr/bin/golangci-lint`, built with `go1.26.0`).
+- **Pinned version: `golangci-lint` v2.15.0** (verified built with
+  `go1.27.4`; a golangci-lint built with an older Go cannot load Go 1.27
+  export data).
 - Contributors install it via their platform package manager or the
   `golangci-lint` install script, matching this pinned version.
 - CI installs the same pinned version explicitly (a later task wires this
@@ -62,15 +63,17 @@ version instead:
 - Package manager: **pnpm**, for every generated frontend. It is chosen for
   its content-addressed store and strict, non-flat `node_modules`, which
   makes an undeclared transitive import fail rather than resolve by accident.
-- Node major: **22 LTS**. Minimum verified version: **22.22.2** (the version
+- Node major: **26 LTS**. Minimum verified version: **26.14.0** (the version
   installed and verified in the reference development environment; no older
-  22.x version has been verified, so none is claimed as a floor).
-- pnpm: **10.33** (minor line), verified at **10.33.0**.
+  26.x version has been verified, so none is claimed as a floor).
+- pnpm: **12.25** (minor line), verified at **12.25.1**.
 - Corepack is the supported activation path for pnpm (`corepack enable`,
-  `corepack use pnpm@10.33.0`), not a global `npm install -g pnpm`.
+  `corepack use pnpm@12.25.1`), not a global `npm install -g pnpm`. Node
+  stopped bundling Corepack in its 25 release, so on Node 26 it is installed
+  first with `npm install --global corepack`.
 - Generated projects commit `pnpm-lock.yaml`.
 - Generated `package.json` carries a `packageManager` field
-  (`pnpm@10.33.0`) so Corepack pins the exact version per project.
+  (`pnpm@12.25.1`) so Corepack pins the exact version per project.
 
 ## `.tool-versions`
 
@@ -78,9 +81,9 @@ The repository root `.tool-versions` file pins `golang`, `nodejs`, and `pnpm`
 in the plain-text format shared by asdf and mise:
 
 ```text
-golang 1.26.7
-nodejs 22.22.2
-pnpm 10.33.0
+golang 1.27.4
+nodejs 26.14.0
+pnpm 12.25.1
 ```
 
 `.tool-versions` is **advisory** for contributors who use asdf or mise; it is
@@ -101,7 +104,7 @@ supports the project's Compose file is sufficient.
 
 ## Verification
 
-- `go version` → `go1.26.7 linux/amd64` (or the pinned patch version).
+- `go version` → `go1.27.4 linux/amd64` (or the pinned patch version).
 - `go env GOTOOLCHAIN` → `local`.
 - `go tool` → lists the pinned tool directives alongside the Go toolchain's
   built-in tools.

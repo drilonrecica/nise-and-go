@@ -39,7 +39,7 @@
 //     ordered security middleware core).
 //
 // Everything else — READMEs and other prose, Svelte components, CSS, the
-// HTML shell, the favicon, tsconfig/svelte.config/vite.config, the Makefile —
+// HTML shell, the favicon, tsconfig/vite.config, the Makefile —
 // is pinned by SHA-256 in the manifest alone. A change to one of those still
 // fails this suite; it simply shows up as a one-line hash change rather than
 // as a wall of text, and the template diff in the same commit is what a

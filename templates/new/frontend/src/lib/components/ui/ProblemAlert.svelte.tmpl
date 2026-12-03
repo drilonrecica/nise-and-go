@@ -1,9 +1,9 @@
 <!-- Generated once by nise; owned by this application. Nise will not overwrite it. -->
 <script lang="ts">
-	import Alert from '$lib/components/ui/Alert.svelte';
-	import Button from '$lib/components/ui/Button.svelte';
-	import { APIError, APITransportError } from '$lib/api/client';
-	import { isRetryable, problemMessage } from '$lib/api/problem';
+	import Alert from '#lib/components/ui/Alert.svelte';
+	import Button from '#lib/components/ui/Button.svelte';
+	import { APIError, APITransportError } from '#lib/api/client.ts';
+	import { isRetryable, problemMessage } from '#lib/api/problem.ts';
 
 	let {
 		error,
@@ -15,9 +15,9 @@
 		onretry?: () => void;
 	} = $props();
 
-	const shown = $derived(describe(error));
+	const shown = $derived(describeProblem(error));
 
-	function describe(value: unknown): {
+	function describeProblem(value: unknown): {
 		title: string;
 		message: string;
 		requestID: string | null;

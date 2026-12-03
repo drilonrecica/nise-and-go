@@ -1,7 +1,5 @@
 // Generated once by nise; owned by this application. Nise will not overwrite it.
 
-import { fileURLToPath } from 'node:url';
-
 import { playwright } from '@vitest/browser-playwright';
 import { svelte } from '@sveltejs/vite-plugin-svelte';
 import tailwindcss from '@tailwindcss/vite';
@@ -22,15 +20,11 @@ import { defineConfig } from 'vitest/config';
 // is compiled, which is what makes the runes inside it real signals rather
 // than syntax errors.
 //
-// The $lib alias is declared rather than inherited, because SvelteKit's own
-// plugin is deliberately not loaded here.
+// SvelteKit's own plugin is deliberately not loaded here. It does not need to
+// be: `#lib` is a subpath import declared in package.json, which Vite resolves
+// on its own.
 const shared = {
-	plugins: [svelte(), tailwindcss()],
-	resolve: {
-		alias: {
-			$lib: fileURLToPath(new URL('./src/lib', import.meta.url))
-		}
-	}
+	plugins: [svelte(), tailwindcss()]
 };
 
 export default defineConfig({

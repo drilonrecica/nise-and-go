@@ -275,7 +275,6 @@ var templateFiles = []templateFile{
 	{Template: "frontend/src/routes/(app)/settings/+page.svelte.tmpl", Output: "frontend/src/routes/(app)/settings/+page.svelte", Owner: OwnerApp},
 	{Template: "frontend/src/routes/(app)/settings/about/+page.svelte.tmpl", Output: "frontend/src/routes/(app)/settings/about/+page.svelte", Owner: OwnerApp},
 	{Template: "frontend/static/favicon.svg.tmpl", Output: "frontend/static/favicon.svg", Owner: OwnerApp},
-	{Template: "frontend/svelte.config.js.tmpl", Output: "frontend/svelte.config.js", Owner: OwnerApp},
 	{Template: "frontend/tsconfig.json.tmpl", Output: "frontend/tsconfig.json", Owner: OwnerApp},
 	{Template: "frontend/vite.config.ts.tmpl", Output: "frontend/vite.config.ts", Owner: OwnerApp},
 	{Template: "frontend/vitest.config.ts.tmpl", Output: "frontend/vitest.config.ts", Owner: OwnerApp},

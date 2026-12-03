@@ -5,7 +5,7 @@
 
 module github.com/example/myapp
 
-go 1.26.0
+go 1.27.0
 
 tool (
 	github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen
@@ -15,14 +15,14 @@ tool (
 
 require (
 	github.com/drilonrecica/nise-and-go v0.1.0
-	github.com/go-chi/chi/v5 v5.3.2
-	github.com/jackc/pgx/v5 v5.10.0
-	github.com/oapi-codegen/oapi-codegen/v2 v2.8.0 // indirect
-	github.com/oapi-codegen/runtime v1.7.0
-	github.com/pressly/goose/v3 v3.27.3
-	github.com/riverqueue/river v0.46.0
-	github.com/riverqueue/river/riverdriver v0.46.0 // indirect
-	github.com/riverqueue/river/riverdriver/riverpgxv5 v0.46.0
+	github.com/go-chi/chi/v5 v5.5.0
+	github.com/jackc/pgx/v5 v5.13.0
+	github.com/oapi-codegen/oapi-codegen/v2 v2.9.0 // indirect
+	github.com/oapi-codegen/runtime v1.9.1
+	github.com/pressly/goose/v3 v3.30.2
+	github.com/riverqueue/river v0.51.2
+	github.com/riverqueue/river/riverdriver v0.51.2 // indirect
+	github.com/riverqueue/river/riverdriver/riverpgxv5 v0.51.2
 	github.com/sqlc-dev/sqlc v1.31.1 // indirect
-	golang.org/x/crypto v0.54.0 // indirect
+	golang.org/x/crypto v0.59.0 // indirect
 )

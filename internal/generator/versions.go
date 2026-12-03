@@ -23,11 +23,11 @@ const (
 
 	// ChiVersion pins the HTTP router, the one non-Nise Go dependency a
 	// generated project starts with.
-	ChiVersion = "v5.3.2"
+	ChiVersion = "v5.5.0"
 
 	// PgxVersion pins the PostgreSQL driver and pool used by generated
 	// applications.
-	PgxVersion = "v5.10.0"
+	PgxVersion = "v5.13.0"
 
 	// SQLCVersion pins the query-code generator in generated projects.
 	SQLCVersion = "v1.31.1"
@@ -35,7 +35,7 @@ const (
 	// GooseVersion pins the migration library and command in generated
 	// projects. The application imports the provider API at runtime and also
 	// declares the command as a Go tool for explicit operator workflows.
-	GooseVersion = "v3.27.3"
+	GooseVersion = "v3.30.2"
 
 	// RiverVersion pins the PostgreSQL-backed job queue, and with it both
 	// of the modules its client needs: riverdriver is the storage-neutral
@@ -49,7 +49,7 @@ const (
 	// PostgreSQL database that is already there, which is the difference
 	// between adding a job system and adding a second thing that can be
 	// down. See docs/dependencies.md.
-	RiverVersion = "v0.46.0"
+	RiverVersion = "v0.51.2"
 
 	// RiverSchemaVersion is the highest River migration line version the
 	// generated db/migrations/00009_jobs.sql brings the schema up to. It is
@@ -61,18 +61,18 @@ const (
 	// XCryptoVersion pins golang.org/x/crypto, reached by generated
 	// applications through runtime/password's Argon2id hashing. It is the
 	// one non-standard-library dependency any runtime package has.
-	XCryptoVersion = "v0.54.0"
+	XCryptoVersion = "v0.59.0"
 
 	// OAPICodegenVersion pins the generator that turns the authoritative
 	// OpenAPI document into strict chi server bindings.
-	OAPICodegenVersion = "v2.8.0"
+	OAPICodegenVersion = "v2.9.0"
 
 	// OAPIRuntimeVersion pins the small runtime the generated bindings
 	// import to bind path and query parameters. It is not a framework
 	// choice: it is the library the pinned generator's own output requires,
 	// and it enters the generated go.mod for the same reason the output
 	// does.
-	OAPIRuntimeVersion = "v1.7.0"
+	OAPIRuntimeVersion = "v1.9.1"
 
 	// OAPICodegenGeneratedHeader is the exact standard ownership marker the
 	// pinned generator writes. Keeping the version in the marker is useful:
@@ -83,16 +83,16 @@ const (
 	// GoDirective is the go directive written into the generated go.mod.
 	// It is the three-component form `go mod tidy` produces, so the first
 	// tidy in a new project does not rewrite the file nise just wrote.
-	GoDirective = "1.26.0"
+	GoDirective = "1.27.0"
 
 	// GoImageTag is the golang container image tag the generated
 	// Dockerfile builds with.
-	GoImageTag = "1.26"
+	GoImageTag = "1.27.4"
 
 	// The base images the generated Dockerfile builds from, pinned by
 	// digest as well as by tag.
 	//
-	// A tag moves. `golang:1.26` is a different image next month, which
+	// A tag moves. `golang:1.27.4` is a different image next month, which
 	// means the same commit produces a different binary — and an image
 	// nobody can rebuild is one nobody can audit after an advisory. The tag
 	// is kept beside the digest so a reader can see what the digest is
@@ -102,49 +102,56 @@ const (
 	// the same as any other pin. Resolve the new digest with:
 	//
 	//	docker buildx imagetools inspect <image>:<tag>
-	GoImageDigest      = "sha256:ba4c8df3f74321b0d5c44911ccb694c8156340b684eed1fae09a9bd9f7a82b4d"
-	NodeImageDigest    = "sha256:4d676821dff059fd00d277ee4261ef34ea712317fed0737c03941481b5760c96"
-	RuntimeImage       = "gcr.io/distroless/static-debian12"
+	GoImageDigest      = "sha256:6c84d962396dfb090cedb41e7ec9e9f979888641bb159a317a2bcb11c4f99bd5"
+	NodeImageDigest    = "sha256:0266f6c9d930c7e62881a56f737231ea23fc02b0e96703da0784a09032f71389"
+	RuntimeImage       = "gcr.io/distroless/static-debian13"
 	RuntimeImageTag    = "nonroot"
-	RuntimeImageDigest = "sha256:52dcfbabb7457ea47c82f6e13af8c8a4a1d9f7b0145142b3ecab20f2b888411d"
+	RuntimeImageDigest = "sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5"
 
 	// NodeVersion is the minimum Node version the generated frontend
 	// declares in its engines field.
-	NodeVersion = "22.22.2"
+	NodeVersion = "26.14.0"
 
 	// NodeMajor is the node container image tag the generated Dockerfile
 	// builds the frontend with.
-	NodeMajor = "22"
+	NodeMajor = "26"
+
+	// CorepackVersion pins the Corepack the generated Dockerfile installs
+	// before activating PnpmVersion. Node stopped bundling Corepack in its
+	// 25 release, so a Node 26 image has none until one is installed.
+	CorepackVersion = "0.36.0"
 
 	// PnpmVersion is the pnpm version the generated package.json pins
 	// through its packageManager field, so Corepack activates exactly this
 	// one per project.
-	PnpmVersion = "10.33.0"
+	PnpmVersion = "12.25.1"
 
 	// OpenAPITypescriptVersion pins frontend type generation from the same
 	// authoritative document as the strict Go server bindings.
 	OpenAPITypescriptVersion = "7.13.0"
 
-	// TypeScriptVersion is the newest TypeScript release in the major range
-	// openapi-typescript declares compatible.
-	TypeScriptVersion = "5.9.3"
+	// TypeScriptVersion is the newest TypeScript 6 release. SvelteKit 3
+	// requires 6; openapi-typescript still declares ^5 as its peer range but
+	// generates and checks the schema unchanged under 6. TypeScript 7 is not
+	// an option yet: svelte-check does not support it.
+	TypeScriptVersion = "6.0.3"
 
 	// VitestVersion pins the Node-based unit runner used for the generated
 	// frontend's application-owned TypeScript contracts.
-	VitestVersion = "4.1.11"
+	VitestVersion = "5.1.2"
 
 	// PlaywrightVersion pins the browser driver behind both the component
 	// suite's browser mode and the end-to-end suite. One pin for both, so a
 	// project cannot end up driving two different browsers.
-	PlaywrightVersion = "1.62.1"
+	PlaywrightVersion = "1.65.2"
 
 	// AxeCoreVersion pins the accessibility rule engine the component suite
 	// asserts against. It is a test dependency: nothing from it ships.
-	AxeCoreVersion = "4.13.0"
+	AxeCoreVersion = "4.14.1"
 
 	// VitestBrowserSvelteVersion pins the renderer that mounts a Svelte 5
 	// component inside browser mode.
-	VitestBrowserSvelteVersion = "3.0.0"
+	VitestBrowserSvelteVersion = "3.1.0"
 
 	// BiomeVersion pins the JavaScript and TypeScript linter.
 	//
@@ -161,23 +168,23 @@ const (
 	// project already runs, plus the two purpose-built scripts under
 	// frontend/scripts. The three cover different things and none of them
 	// substitutes for the others.
-	BiomeVersion = "2.5.11"
+	BiomeVersion = "2.6.9"
 
 	// GolangciLintVersion is the version a generated project's `make lint`
 	// requires. It matches this repository's own pin (docs/toolchain.md) so
 	// that a contributor moving between the two sees one linter, not two
 	// that disagree.
-	GolangciLintVersion = "2.11.3"
+	GolangciLintVersion = "2.15.0"
 
 	// ValibotVersion pins the schema library the generated forms validate
 	// with in the browser. It is the generated frontend's first package that
 	// ships in the bundle rather than only building it.
-	ValibotVersion = "1.1.0"
+	ValibotVersion = "1.5.0"
 
 	// ParaglideVersion pins the compile-time internationalization toolchain.
 	// It is a build tool, not a bundled package: messages compile to modules,
 	// so what ships is the messages the application actually imports.
-	ParaglideVersion = "2.25.0"
+	ParaglideVersion = "3.2.2"
 
 	// MessageFormatPluginVersion pins the inlang plugin that reads
 	// messages/*.json. It is an ordinary devDependency, resolved from
@@ -185,7 +192,7 @@ const (
 	// own documentation uses: a build step that fetches an unpinned script
 	// from a content delivery network is a supply-chain surface, and a
 	// lockfile entry is not.
-	MessageFormatPluginVersion = "4.1.0"
+	MessageFormatPluginVersion = "4.6.2"
 
 	// TableCoreVersion pins the framework-agnostic table primitive the
 	// generated DataTable wraps. It is the 8.x line rather than the newer
@@ -226,11 +233,11 @@ func FrontendRuntimeDependencies() []Dependency {
 // from a map, because map iteration order is exactly the kind of thing that
 // makes generated output differ between two runs.
 var frontendDependencies = []Dependency{
-	{Name: "@sveltejs/adapter-static", Version: "3.0.10"},
-	{Name: "@sveltejs/kit", Version: "2.70.3"},
-	{Name: "@sveltejs/vite-plugin-svelte", Version: "7.3.0"},
+	{Name: "@sveltejs/adapter-static", Version: "4.0.1"},
+	{Name: "@sveltejs/kit", Version: "3.4.1"},
+	{Name: "@sveltejs/vite-plugin-svelte", Version: "7.3.2"},
 	{Name: "@playwright/test", Version: PlaywrightVersion},
-	{Name: "@tailwindcss/vite", Version: "4.3.3"},
+	{Name: "@tailwindcss/vite", Version: "4.3.5"},
 	{Name: "@vitest/browser", Version: VitestVersion},
 	{Name: "@vitest/browser-playwright", Version: VitestVersion},
 	{Name: "@biomejs/biome", Version: BiomeVersion},
@@ -239,11 +246,11 @@ var frontendDependencies = []Dependency{
 	{Name: "@inlang/plugin-message-format", Version: MessageFormatPluginVersion},
 	{Name: "openapi-typescript", Version: OpenAPITypescriptVersion},
 	{Name: "playwright", Version: PlaywrightVersion},
-	{Name: "svelte", Version: "5.56.10"},
-	{Name: "svelte-check", Version: "4.7.6"},
-	{Name: "tailwindcss", Version: "4.3.3"},
+	{Name: "svelte", Version: "5.60.0"},
+	{Name: "svelte-check", Version: "4.7.9"},
+	{Name: "tailwindcss", Version: "4.3.5"},
 	{Name: "typescript", Version: TypeScriptVersion},
-	{Name: "vite", Version: "8.2.2"},
+	{Name: "vite", Version: "8.4.1"},
 	{Name: "vitest", Version: VitestVersion},
 	{Name: "vitest-browser-svelte", Version: VitestBrowserSvelteVersion},
 }

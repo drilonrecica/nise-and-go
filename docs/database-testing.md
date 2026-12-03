@@ -48,7 +48,7 @@ blocking forever, not to measure anything.
 
 Testing cleanup is LIFO: pools and migrators registered after `dbtest.New`
 close first, then the database is dropped. The force option is a final safety
-net, not a substitute for closing resources. PostgreSQL 17.6 is the generated
+net, not a substitute for closing resources. PostgreSQL 17.12 is the generated
 development baseline; forced drop has been available since PostgreSQL 13.
 
 ## Local and CI policy

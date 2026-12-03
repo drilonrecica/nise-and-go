@@ -22,7 +22,7 @@ func TestGeneratedFrontendBuildPipeline(t *testing.T) {
 	content := planContent(t, defaultOptions())
 
 	wants := map[string][]string{
-		"frontend/svelte.config.js": {
+		"frontend/vite.config.ts": {
 			"import adapter from '@sveltejs/adapter-static'",
 			"pages: '../internal/platform/webui/embedded/client'",
 			"assets: '../internal/platform/webui/embedded/client'",

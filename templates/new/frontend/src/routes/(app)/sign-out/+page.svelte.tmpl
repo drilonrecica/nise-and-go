@@ -2,8 +2,8 @@
 <script lang="ts">
 	import { goto } from '$app/navigation';
 
-	import Spinner from '$lib/components/ui/Spinner.svelte';
-	import { session } from '$lib/session.svelte';
+	import Spinner from '#lib/components/ui/Spinner.svelte';
+	import { session } from '#lib/session.svelte.ts';
 
 	// A page rather than a link that posts, because signing out is a
 	// destination the account menu can link to and a browser can bookmark. The
@@ -12,7 +12,7 @@
 	$effect(() => {
 		void (async () => {
 			await session.signOut();
-			await goto('/sign-in', { replaceState: true });
+			await goto('/sign-in', { replace: true });
 		})();
 	});
 </script>
