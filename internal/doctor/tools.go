@@ -11,7 +11,7 @@ import (
 // profile's floor, not the exact verified patch version: toolchain.md is
 // explicit that no older 26.x Node has been verified (so 26.14.0 is the
 // floor, not a ceiling) and that Go's own directive is "go 1.27.0" (the
-// verified 1.27.4 toolchain is a specific installation of that same
+// verified 1.27.5 toolchain is a specific installation of that same
 // line, not a separate requirement). They are declared once, here, as
 // unexported package-level values — not exported, not mutated after
 // initialization, and not read from any external source — the same
